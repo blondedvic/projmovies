@@ -1,4 +1,4 @@
-# shadcn/ui monorepo template
+# projmovies
 
 This is a Next.js monorepo template with shadcn/ui.
 
