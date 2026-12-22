@@ -16,6 +16,10 @@ coverage
 # next.js
 .next/
 out/
+apps/web/.data/
+.open-next/
+.wrangler/
+.dev.vars
 
 # production
 build

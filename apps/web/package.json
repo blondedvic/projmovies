@@ -7,19 +7,34 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --config wrangler.jsonc --env-interface CloudflareEnv --no-include-runtime --no-include-main-module cloudflare-env.d.ts",
     "lint": "eslint",
+    "catalog:import": "python3 scripts/import_catalog.py",
+    "catalog:export:d1": "python3 scripts/export_catalog_d1.py",
+    "catalog:d1:migrate:local": "wrangler d1 migrations apply CATALOG_DB --local --config wrangler.jsonc",
+    "catalog:d1:migrate:remote": "wrangler d1 migrations apply CATALOG_DB --remote --config wrangler.jsonc",
+    "catalog:d1:import:local": "python3 scripts/export_catalog_d1.py && wrangler d1 execute CATALOG_DB --local --file .data/projmovie-d1.sql --config wrangler.jsonc",
+    "catalog:d1:import:remote": "python3 scripts/export_catalog_d1.py && wrangler d1 execute CATALOG_DB --remote --file .data/projmovie-d1.sql --config wrangler.jsonc",
+    "test:catalog": "python3 scripts/test_import_catalog.py",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@videojs/hlsjs-video": "10.10.0",
+    "@videojs/youtube-video": "^10.10.0",
     "@workspace/ui": "*",
     "lucide-react": "^1.94.0",
-    "next": "16.5.1",
+    "next": "16.5.2",
     "next-themes": "^0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -27,6 +42,7 @@
     "@workspace/eslint-config": "*",
     "@workspace/typescript-config": "*",
     "eslint": "^10",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.177.0"
   }
 }
